@@ -40,7 +40,7 @@
  Department of Tartu County Court, portal operated by RIK]; Maksu- ja
  Tolliamet [MTA/EMTA] VAT registration under the Value Added Tax Act);
  governor contract + store parity + registry + phase + facts tests all
- passing; 0 clj-kondo errors (clojure -M:lint); CI
+ passing; 0 clj-kondo errors (kbb -M:lint); CI
  (.github/workflows/ci.yml) reconstructs the
  kotoba-lang/langgraph+langchain+langchain-store sibling-checkout
  layout."
