@@ -6,7 +6,7 @@ compliance actor -- same shape as every `cloud-itonami-iso3166-*` sibling
 driving a `langgraph-clj` StateGraph in `marketentry.operation`, over an
 append-only audit ledger in `marketentry.store`).
 
-## Governor checks (`src/marketentry/governor.cljc`)
+## Governor checks (`src/marketentry/governor.cljk`)
 
 1. `spec-basis-violations` -- official-source citation required for any
    `:jurisdiction/assess`/`:filing/draft`/`:filing/submit` proposal.
@@ -38,7 +38,7 @@ Plus double-draft (`already-drafted-violations`) / double-submit
 (`already-submitted-violations`) guards off dedicated `:drafted?`/
 `:submitted?` booleans, never a `:status` value.
 
-See `src/marketentry/facts.cljc`'s namespace docstring for the full
+See `src/marketentry/facts.cljk`'s namespace docstring for the full
 per-citation provenance trail (fin.ee, rtk.ee, riigihanked.riik.ee,
 ariregister.rik.ee, abiinfo.rik.ee, rik.ee, emta.ee, ria.ee) and the
 honestly-flagged gaps (Riigi Teataja itself unreachable this session;
