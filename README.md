@@ -59,7 +59,7 @@ enforce this:
 - `marketentry.phase`'s phase table (`phase 0` through `phase 3`)
   never puts `:filing/draft` or `:filing/submit` in any phase's
   `:auto` set -- see `marketentry.phase`'s own docstring and
-  `test/marketentry/phase_test.clj`'s `filing-submit-never-auto`.
+  `test/marketentry/phase_test.cljk`'s `filing-submit-never-auto`.
 
 The actor may intake an engagement, assess a jurisdiction and draft a
 recommendation; a human market-entry operator is always the one who
@@ -178,7 +178,7 @@ as the other `cloud-itonami-iso3166-*` siblings:
   e-resident.gov.ee's own site -- NOT a residence permit, visa, or
   citizenship) as if it were itself sufficient for business
   registration; this actor never does.
-- `src/statute/facts.cljc` -- general-law catalog: the Äriseadustik
+- `src/statute/facts.cljk` -- general-law catalog: the Äriseadustik
   (Commercial Code, cited via RIK's own portal page linking to the
   Riigi Teataja consolidated text) and the Töölepingu seadus
   (Employment Contracts Act, cited via the Labour Inspectorate's own
@@ -203,7 +203,7 @@ Alongside the market-entry / statute catalogs, this repo carries a
 `com-junkawasaki/root`) — national dishes, protected products, beverages,
 crafts, festivals and heritage sites for Estonia:
 
-- `src/culture/facts.cljc` — the catalog, source of truth (keyed by
+- `src/culture/facts.cljk` — the catalog, source of truth (keyed by
   uppercase ISO3, mirroring `statute.facts`).
 - `schema/culture.edn` — DataScript schema.
 - `data/culture-tx.edn` — derived DataScript tx-data (regenerated from
