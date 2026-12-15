@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-est
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.iso3166estmarketentrycompliance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-est")
+  (:iri-base "https://itonami.cloud/ns/iso3166-est-market-entry-compliance#")
+
+  (class :iso3166-est-market-entry-compliance/JurisdictionAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:iso3166-est-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :iso3166-est-market-entry-compliance/assessmentId)
+    (:required [:iso3166-est-market-entry-compliance/assessmentId :iso3166-est-market-entry-compliance/iso3166Code :iso3166-est-market-entry-compliance/jurisdictionName :iso3166-est-market-entry-compliance/euMemberState :iso3166-est-market-entry-compliance/assessmentTimestamp :iso3166-est-market-entry-compliance/complianceScore :iso3166-est-market-entry-compliance/engagementId])
+    (:invariant "A jurisdiction assessment must carry a valid ISO 3166 code and an EU membership flag before any engagement can reference it.")
+    (:meaning "spec-basis-ground"))
+
+  (class :iso3166-est-market-entry-compliance/MarketEntryEngagement
+    (:extends [:kotoba/Resource])
+    (:implements [:iso3166-est-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :iso3166-est-market-entry-compliance/engagementId)
+    (:required [:iso3166-est-market-entry-compliance/engagementId :iso3166-est-market-entry-compliance/operatorCode :iso3166-est-market-entry-compliance/engagementPhase :iso3166-est-market-entry-compliance/hasEresidency :iso3166-est-market-entry-compliance/ariregisterRegistered :iso3166-est-market-entry-compliance/engagementStart :iso3166-est-market-entry-compliance/engagementEnd])
+    (:invariant "An engagement cannot advance past :filing/submit unless :ariregisterRegistered is independently verified as true, regardless of the :hasERes")
+    (:meaning "governed-entity"))
+
+  (class :iso3166-est-market-entry-compliance/ComplianceCheck
+    (:extends [:kotoba/Resource])
+    (:implements [:iso3166-est-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :iso3166-est-market-entry-compliance/checkId)
+    (:required [:iso3166-est-market-entry-compliance/checkId :iso3166-est-market-entry-compliance/checkName :iso3166-est-market-entry-compliance/checkOrder :iso3166-est-market-entry-compliance/isHardViolation :iso3166-est-market-entry-compliance/checkResult :iso3166-est-market-entry-compliance/evidenceBasis :iso3166-est-market-entry-compliance/evaluatedAt :iso3166-est-market-entry-compliance/engagementId])
+    (:invariant "Checks 1–6 are hard violations; a human approver cannot override a failed hard check. Check 7 (confidence/actuation) is soft.")
+    (:meaning "hard-violation-gate"))
+
+  (class :iso3166-est-market-entry-compliance/ProcurementFiling
+    (:extends [:kotoba/Resource])
+    (:implements [:iso3166-est-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :iso3166-est-market-entry-compliance/filingId)
+    (:required [:iso3166-est-market-entry-compliance/filingId :iso3166-est-market-entry-compliance/filingType :iso3166-est-market-entry-compliance/filingStatus :iso3166-est-market-entry-compliance/tenderReference :iso3166-est-market-entry-compliance/submittedAt :iso3166-est-market-entry-compliance/estimatedValue :iso3166-est-market-entry-compliance/engagementId])
+    (:invariant "A filing in :filing/draft or :filing/submit status never auto-commits; it requires explicit human or Governor actuation.")
+    (:meaning "filing-lifecycle"))
+
+  (class :iso3166-est-market-entry-compliance/StatuteProvision
+    (:extends [:kotoba/Resource])
+    (:implements [:iso3166-est-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :iso3166-est-market-entry-compliance/provisionId)
+    (:required [:iso3166-est-market-entry-compliance/provisionId :iso3166-est-market-entry-compliance/statuteCode :iso3166-est-market-entry-compliance/provisionText :iso3166-est-market-entry-compliance/effectiveFrom :iso3166-est-market-entry-compliance/isBinding :iso3166-est-market-entry-compliance/sourceAuthority :iso3166-est-market-entry-compliance/checkId])
+    (:invariant "Every compliance check must cite at least one statute provision as its spec-basis ground; a check with no statute basis is automatically a f")
+    (:meaning "legal-authority-source"))
+
+  (class :iso3166-est-market-entry-compliance/GovernorDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:iso3166-est-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :iso3166-est-market-entry-compliance/decisionId)
+    (:required [:iso3166-est-market-entry-compliance/decisionId :iso3166-est-market-entry-compliance/decisionOutcome :iso3166-est-market-entry-compliance/confidenceScore :iso3166-est-market-entry-compliance/actuationGatePassed :iso3166-est-market-entry-compliance/doubleActuationCount :iso3166-est-market-entry-compliance/decidedAt :iso3166-est-market-entry-compliance/engagementId])
+    (:invariant "A Governor decision is only valid when all seven compliance checks have been evaluated and the double-actuation count is recorded.")
+    (:meaning "final-arbiter"))
+
+  (relation :iso3166-est-market-entry-compliance/engagementJurisdiction
+    (:from :iso3166-est-market-entry-compliance/MarketEntryEngagement)
+    (:to :iso3166-est-market-entry-compliance/JurisdictionAssessment)
+    (:foreign-key :iso3166-est-market-entry-compliance/engagementId))
+
+  (relation :iso3166-est-market-entry-compliance/engagementComplianceChecks
+    (:from :iso3166-est-market-entry-compliance/MarketEntryEngagement)
+    (:to :iso3166-est-market-entry-compliance/ComplianceCheck)
+    (:foreign-key :iso3166-est-market-entry-compliance/engagementId))
+
+  (relation :iso3166-est-market-entry-compliance/engagementProcurementFilings
+    (:from :iso3166-est-market-entry-compliance/MarketEntryEngagement)
+    (:to :iso3166-est-market-entry-compliance/ProcurementFiling)
+    (:foreign-key :iso3166-est-market-entry-compliance/engagementId))
+
+  (relation :iso3166-est-market-entry-compliance/complianceCheckStatuteBasis
+    (:from :iso3166-est-market-entry-compliance/ComplianceCheck)
+    (:to :iso3166-est-market-entry-compliance/StatuteProvision)
+    (:foreign-key :iso3166-est-market-entry-compliance/checkId))
+
+  (relation :iso3166-est-market-entry-compliance/engagementGovernorDecisions
+    (:from :iso3166-est-market-entry-compliance/MarketEntryEngagement)
+    (:to :iso3166-est-market-entry-compliance/GovernorDecision)
+    (:foreign-key :iso3166-est-market-entry-compliance/engagementId))
+
+  (action :iso3166-est-market-entry-compliance/initiate-market-entry-engagement
+    (:target :iso3166-est-market-entry-compliance/MarketEntryEngagement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new market-entry engagement for an operator targeting a specific jurisdiction, setting the initial phase to discovery."))
+
+  (action :iso3166-est-market-entry-compliance/advance-engagement-phase
+    (:target :iso3166-est-market-entry-compliance/MarketEntryEngagement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Move an engagement to the next phase (discovery → filing → submit → awarded → servicing), enforcing phase-transition rules."))
+
+  (action :iso3166-est-market-entry-compliance/evaluate-compliance-check
+    (:target :iso3166-est-market-entry-compliance/ComplianceCheck)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Run a single Governor check against the engagement's evidence and record the pass/fail result with grounds."))
+
+  (action :iso3166-est-market-entry-compliance/submit-procurement-filing
+    (:target :iso3166-est-market-entry-compliance/ProcurementFiling)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transition a filing from draft to submitted status, triggering unconditional re-verification of äriregister registration."))
+
+  (action :iso3166-est-market-entry-compliance/render-governor-decision
+    (:target :iso3166-est-market-entry-compliance/GovernorDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Aggregate all seven compliance checks into a final Governor decision with confidence score and actuation gate evaluation."))
+
+)
